@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model App {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  studentName String
+  appName     String
+  icon        String
+  color       String
+  sentence1   String
+  sentence2   String
+  sentence3   String
+  sentence4   String
+  likesCount  Int      @default(0)
+}
