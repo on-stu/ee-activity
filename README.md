@@ -1,24 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App Plan Activity
+
+A Next.js classroom activity app for submitting and viewing app plans with "be going to" sentences.
+
+## Tech Stack
+
+- Next.js 15 (App Router, TypeScript)
+- Tailwind CSS + shadcn/ui
+- Prisma + SQLite
+- lucide-react for icons
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Set up the database:**
+   Create a `.env` file in the root directory with:
+   ```
+   DATABASE_URL="file:./dev.db"
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run database migrations:**
+   ```bash
+   npx prisma migrate dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Features
+
+- **Submit App Plans** (`/submit`): Form to submit app plans with student name, app name, icon, color, and four "be going to" sentences
+- **App Store Feed** (`/apps`): View all submitted apps in a card grid with like functionality
+- **App Detail Page** (`/apps/[id]`): View full details of an app including all sentences and like count
 
 ## Learn More
 
@@ -34,3 +54,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# ee-activity
